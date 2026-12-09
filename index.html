@@ -84,18 +84,18 @@ h1{font-size:clamp(30px,7vw,48px);font-weight:normal;margin:12px 0;color:#fff1f6
  </div>
 </section>
 
-<div id="yt" style="position:fixed;width:1px;height:1px;opacity:.01;left:-5px;bottom:-5px"></div>
+<div id="yt" style="position:fixed;width:200px;height:200px;left:-220px;bottom:0;opacity:0.01;pointer-events:none"></div>
 <script>
 /* GANTI dengan ID video YouTube pilihanmu.
    Contoh: https://www.youtube.com/watch?v=ABC123 -> ID = ABC123 */
-const YOUTUBE_VIDEO_ID = "https://youtu.be/g00gmBZaVL4?si=1Q33KoPh0NAlHY8a";
+const YOUTUBE_VIDEO_ID = "g00gmBZaVL4";
 let player=null,playerReady=false,musicPlaying=false,opened=false;
 function loadYouTube(){
- if(!YOUTUBE_VIDEO_ID||YOUTUBE_VIDEO_ID==="https://youtu.be/g00gmBZaVL4?si=1Q33KoPh0NAlHY8a")return;
+ if(!YOUTUBE_VIDEO_ID||YOUTUBE_VIDEO_ID==="GANTI_ID_VIDEO_YOUTUBE")return;
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
 window.onYouTubeIframeAPIReady=function(){
- player=new YT.Player('yt',{height:'1',width:'1',videoId:YOUTUBE_VIDEO_ID,playerVars:{autoplay:0,controls:0,loop:1,playlist:YOUTUBE_VIDEO_ID},events:{onReady:()=>{playerReady=true},onStateChange:e=>{musicPlaying=e.data===YT.PlayerState.PLAYING;document.getElementById('musicBtn').textContent=musicPlaying?'♫ Jeda musik':'♫ Putar musik'}}});
+ player=new YT.Player('yt',{height:'200',width:'200',videoId:YOUTUBE_VIDEO_ID,playerVars:{autoplay:0,controls:0,loop:1,playlist:YOUTUBE_VIDEO_ID,playsinline:1},events:{onReady:()=>{playerReady=true},onError:e=>{console.error('YouTube player error:',e.data);alert('Lagu tidak bisa diputar. Video mungkin membatasi pemutaran di situs lain (embedding). Coba gunakan video YouTube lain.')},onStateChange:e=>{musicPlaying=e.data===YT.PlayerState.PLAYING;document.getElementById('musicBtn').textContent=musicPlaying?'♫ Jeda musik':'♫ Putar musik'}}});
 };
 loadYouTube();
 function openLetter(){
@@ -103,6 +103,7 @@ function openLetter(){
  const envelope=document.getElementById('envelope');envelope.classList.add('open');
  // Klik amplop adalah interaksi pengguna; mulai musik saat amplop dibuka.
  if(playerReady&&YOUTUBE_VIDEO_ID){player.playVideo();musicPlaying=true;}
+ else { console.warn('YouTube player belum siap saat amplop dibuka.'); }
  setTimeout(()=>{
   document.getElementById('intro').style.display='none';
   document.getElementById('birthday').style.display='block';
