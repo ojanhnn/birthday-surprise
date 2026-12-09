@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bestie!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 55px;
+    animation: float 9s linear infinite;
+    z-index: 0;
+}
+
+.balloon:nth-child(1) { left: 5%; animation-delay: 0s; }
+.balloon:nth-child(2) { left: 25%; animation-delay: 3s; }
+.balloon:nth-child(3) { left: 75%; animation-delay: 1s; }
+.balloon:nth-child(4) { left: 90%; animation-delay: 5s; }
+
+@keyframes float {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #0002;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+h1 {
+    color: #ff579a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.open-text {
+    color: #a18cd1;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.content {
+    display: none;
+    animation: appear 1s ease;
+}
+
+.photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #ffc0dc;
+    margin: 15px 0;
+}
+
+.message {
+    color: #666;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.cake {
+    font-size: 65px;
+    animation: bounce 1s infinite;
+}
+
+button {
+    border: none;
+    background: linear-gradient(45deg, #ff579a, #a18cd1);
+    padding: 13px 25px;
+    color: white;
+    font-size: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: fall 4s linear forwards;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+.footer {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+
+<div class="container">
+
+    <div id="opening">
+        <h1>Hey Bestie! 🎉</h1>
+        <p class="subtitle">
+            Ada sesuatu buat kamu nih...
+        </p>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p class="open-text">
+            Klik kadonya untuk membuka!
+        </p>
+    </div>
+
+    <div class="content" id="content">
+
+        <h1>HAPPY BIRTHDAY! 🥳</h1>
+
+        <p class="subtitle">
+            Today is your special day!
+        </p>
+
+        <!-- Ganti dengan foto teman -->
+        <img src="foto-teman.jpg" class="photo"
+             alt="Foto teman">
+
+        <h2 style="color:#ff579a">
+            Selamat Ulang Tahun! 🎂
+        </h2>
+
+        <div class="cake">🎂</div>
+
+        <p class="message">
+            Selamat bertambah usia, bestie! ❤️
+            Semoga panjang umur, sehat selalu,
+            makin sukses, makin bahagia, dan semua
+            impianmu satu per satu menjadi kenyataan.
+
+            <br><br>
+
+            Jangan lupa traktirannya ya! WKWKWK 😂
+
+            <br><br>
+
+            Pokoknya semoga tahun ini jadi tahun
+            terbaik buat kamu. Keep being awesome!
+        </p>
+
+        <button onclick="celebrate()">
+            🎊 Rayakan!
+        </button>
+
+        <p class="footer">
+            Made with ❤️ just for you
+        </p>
+
+    </div>
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    celebrate();
+}
+
+function celebrate() {
+    const colors = [
+        "#ff579a", "#a18cd1", "#ffd166",
+        "#06d6a0", "#4cc9f0", "#ff7b00"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
