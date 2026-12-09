@@ -72,14 +72,13 @@ h1{font-size:clamp(30px,7vw,48px);font-weight:normal;margin:12px 0;color:#fff1f6
  <button class="music" id="musicBtn" onclick="toggleMusic()">♫ Jeda musik</button>
  <div class="wrap">
   <div class="eyebrow">Today is all about you</div>
-  <h1 class="hero">Happy Birthday! 🎂</h1>
-  <p class="intro-text">Untuk teman yang selalu punya tempat spesial dalam cerita. Hari ini waktunya kamu jadi pusat kebahagiaan!</p>
+  <h1 class="hero">Happy Birthday Kalika! 🎂</h1>
   <div class="photo-frame"><img src="foto.jpeg" alt="Foto teman" onerror="this.onerror=null;this.src='foto.jpg';"></div>
-  <h2 style="color:#ffd2e5;font-weight:normal">Selamat Ulang Tahun, Bestie! 🥳</h2>
+  <h2 style="color:#ffd2e5;font-weight:normal">Selamat Ulang Tahun yang ke 20 tahun, Bestie! 🥳</h2>
   <div class="cake" onclick="cakeFun()" title="Klik kuenya">🎂</div>
-  <div class="message">Semoga panjang umur, selalu sehat, dilancarkan semua urusannya, dan dikelilingi orang-orang baik.<br><br>Semoga semua hal yang sedang kamu usahakan menemukan jalannya. Jangan berhenti tertawa, jangan lupa bahagia, dan semoga tahun ini membawa banyak cerita indah.<br><br><b>Dan jangan lupa traktirannya! WKWK 😂💗</b></div>
+  <div class="message">Semoga panjang umur, selalu sehat, dilancarkan semua urusannya, dan dikelilingi orang-orang baik.<br><br>Semoga semua hal yang sedang kamu usahakan menemukan jalannya. Jangan berhenti tertawa, jangan lupa bahagia, dan semoga tahun ini membawa banyak cerita indah.<br><br><b>RALALI MAKAN MAKAN E LO IKI WKWK 😂</b></div>
   <div class="actions"><button class="primary" onclick="celebrate()">🎉 Rayakan lagi!</button><button class="secondary" onclick="wish()">💌 Buka pesan rahasia</button></div>
-  <p id="secret">Terima kasih sudah menjadi teman yang menyenangkan. Semoga persahabatan kita tetap awet dan penuh cerita. You're awesome! 💖</p>
+  <p id="secret">Terima kasih sudah menjadi teman yang menyenangkan. Semoga persahabatan kita tetap awet dan penuh cerita yuhu. You're awesome! from ojan </p>
   <div class="footer">Made with love, just for you ✨</div>
  </div>
 </section>
@@ -119,7 +118,7 @@ function celebrate(){
  const colors=['#ff9fc8','#c7b3ff','#ffe08a','#9cebd9','#fff'];
  for(let i=0;i<90;i++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=colors[Math.floor(Math.random()*colors.length)];e.style.animationDelay=Math.random()+'s';e.style.animationDuration=(2.5+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5200)}
 }
-function floaty(){const e=document.createElement('span');e.className='floaty';e.textContent=['💖','✨','🎈','💕','🌸'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),8000)}
+function floaty(){const e=document.createElement('span');e.className='floaty';e.textContent=['🎁','✨','🎈','🎂','🌸'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),8000)}
 function wish(){const e=document.getElementById('secret');e.style.display=e.style.display==='block'?'none':'block'}
 function cakeFun(){document.querySelector('.cake').textContent='🍰';celebrate();setTimeout(()=>document.querySelector('.cake').textContent='🎂',1800)}
 </script>
