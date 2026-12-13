@@ -160,43 +160,56 @@ footer{text-align:center;padding:2rem;font-size:.8rem;opacity:.5;position:relati
    Di dalam surat, bungkus kalimat penting dengan ==seperti ini==.
    ===================================================================== */
 const CONFIG = {
-  untuk: "Nama Penerima",
-  dari: "Nama Pengirim",
-  umur: "",                       // opsional, mis. "21"
+  untuk: "Kalika",
+  dari: "Ojan",
+  umur: "20",                       // opsional, mis. "21"
   musik: "",                      // mis. "lagu.mp3" (kosongkan bila tanpa musik)
   pembuka: ["Ada sesuatu yang ingin aku tunjukkan kepadamu...", "Bukalah pelan-pelan ya."],
-  judulHero: "Selamat Ulang Tahun",
+  judulHero: "Selamat Ulang Tahun Besti",
   kenangan: {
-    judul: "Perjalanan Kita", subjudul: "gulir untuk mengenang",
+    judul: "Fotou", subjudul: "gulir untuk melihat",
     daftar: [
-      { foto: "", tanggal: "", judul: "Judul kenangan 1", cerita: "Tulis cerita singkat kenangan ini." },
-      { foto: "", tanggal: "", judul: "Judul kenangan 2", cerita: "Tulis cerita singkat kenangan ini." }
+      { foto: "foto.jpeg", tanggal: "", judul: "", cerita: "" },
+      { foto: "foto2.jpeg", tanggal: "", judul: "", cerita: "" }
     ]
   },
   galeri: {
-    judul: "Album Kenangan", subjudul: "klik foto untuk memperbesar",
+    judul: "Album", subjudul: "klik foto untuk memperbesar",
     foto: [
-      { foto: "", caption: "Caption foto" }, { foto: "", caption: "Caption foto" }, { foto: "", caption: "Caption foto" }
+      { foto: "overtime.jpeg", caption: "Caption foto" }, { foto: "", caption: "Overtime" }, { foto: "tala.jpeg", caption: "Tala" }, { foto: "alwa.jpeg", caption: "Alwa" }, { foto: "kemarin.jpeg", caption: "kemarin" }
     ]
   },
   kejutan: {
-    kotak: ["Tulis pesan kejutan pertama.", "Pesan muncul satu per satu.", "Baris ketiga."],
+    kotak: ["selamat berkepala 2", "semoga panjang umur", "sehat selalu"],
     quiz: [
-      { tanya: "Pertanyaan tentang kenangan kalian?", pilihan: ["Jawaban A","Jawaban B","Jawaban C"], benar: 0, jawabanBenar: "Pesan saat jawabannya benar." }
+      { tanya: "kenal dimana?", pilihan: ["Tiktok","Tiktik","Tikotok"], benar: 0, jawabanBenar: "Tiktok" }
     ],
-    tombolRahasia: { label: "Jangan dipencet", pesan: "Tulis pesan rahasia di sini." }
+    tombolRahasia: { label: "Jangan dipencet", pesan: "Klik surat yang di bawah ini ya"
+
+"Jangan buru-buru menutup halaman ini. Masih ada satu kejutan kecil yang sengaja aku simpan untukmu."
+"Selamat ulang tahun. Semoga semesta selalu punya cara untuk membuatmu bahagia." }
   },
+  
   surat: {
-    paragraf: ["Tulis paragraf pertama suratmu di sini.", "Kalimat penting bisa disorot dengan ==seperti ini==."],
-    penutup: "Dengan sepenuh hati,", tandaTangan: "Nama Pengirim"
+    paragraf: ["Ada satu hal yang mungkin belum pernah aku sampaikan secara langsung...", 
+               "==Di antara banyaknya hal yang terjadi dalam hidup, aku bersyukur karena ada seseorang sepertimu yang menjadi bagian dari cerita ini==.", 
+               "==Hari ini bukan sekadar tentang bertambahnya usia, tetapi tentang perjalanan panjang yang sudah kamu lewati. Tentang semua tawa, air mata, perjuangan, dan hal-hal kecil yang mungkin tidak semua orang tahu==.",
+               "==Aku berharap, di usia yang baru ini, kamu selalu diberikan kebahagiaan yang tidak pernah habis, kesehatan, ketenangan hati, dan segala hal baik yang selama ini kamu doakan diam-diam==.",
+               "==Kalau suatu hari dunia terasa berat, jangan lupa bahwa kamu sudah sejauh ini. Kamu jauh lebih kuat daripada yang kamu kira, dan kamu pantas mendapatkan banyak hal indah==.",
+               "==Terima kasih sudah menjadi dirimu sendiri. Jangan pernah merasa bahwa keberadaanmu tidak berarti, karena kehadiranmu bisa menjadi alasan seseorang tersenyum tanpa kamu sadari==.",
+               "Dan satu hal lagi..."
+               "Jangan buru-buru menutup halaman ini. Masih ada satu kejutan kecil yang sengaja aku simpan untukmu."
+               
+               "Kalimat penting bisa disorot dengan seperti ini==."],
+    penutup: "Selamat ulang tahun. Semoga semesta selalu punya cara untuk membuatmu bahagia.", tandaTangan: "Dari Besti"
   },
   perayaan: {
     judul: "Waktunya meniup lilin",
-    harapan: ["Tulis harapan pertama.", "Tulis harapan kedua.", "Tulis doa terakhir."]
+    harapan: ["Jangan pernah berhenti bersinar.", "Semoga bahagia selalu menyertaimu.", "Semoga semua doa baik terwujud."]
   },
   final: {
     foto: "",
-    pesan: ["Tulis pesan panjang dan paling bermakna di sini.", "Pisahkan paragraf dengan item baru."],
+    pesan: ["Jangan pernah merasa sendiri. Tetaplah menjadi dirimu yang luar biasa. Semoga semua hal baik selalu menemukan jalan menuju hidupmu.", "Sekali lagi, selamat bertambah usia. Semoga cerita indahmu masih panjang dan kebahagiaan selalu menjadi bagian dari setiap langkahmu."],
     penutup: "Selamat ulang tahun."
   },
   footer: ""
